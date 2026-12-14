@@ -1,0 +1,30 @@
+{
+  "AMAZON_TAG": "sharepile-22",
+  "RAKUTEN_AFF_ID": "59ff96fb.5aa069e0.59ff96fc.6c8ae826",
+  "YAHOO_AFF_PREFIX": "https://af.moshimo.com/af/c/click?a_id=5964203&p_id=1225&pc_id=1925&pl_id=18502&url=",
+  "YAHOO_CLIENT_ID": "dmVyPTIwMjUwNyZpZD1YMkhnRmttSHBEJmhhc2g9TVRjMU0ySmpNMlU0WmpZeE1EYzVaQQ",
+  "EBAY_CAMPID": "5339265157",
+  "BUYEE_AFF_PREFIX": "",
+  "RENTAL_CAR_AFF_PREFIX": "https://af.moshimo.com/af/c/click?a_id=5964209&p_id=55&pc_id=55&pl_id=624&url=",
+  "SKI_ACTIVITY_AFF_URL": "https://af.moshimo.com/af/c/click?a_id=5964209&p_id=55&pc_id=55&pl_id=624&url=https%3A%2F%2Ftravel.rakuten.co.jp%2Fspecial%2Fski%2F",
+  "PROXY_REQUEST_URL": "",
+  "STAY_AFF_URLS": {
+    "default": "https://af.moshimo.com/af/c/click?a_id=5964209&p_id=55&pc_id=55&pl_id=624&url=https%3A%2F%2Ftravel.rakuten.co.jp%2F",
+    "rakuten_travel": "https://af.moshimo.com/af/c/click?a_id=5964209&p_id=55&pc_id=55&pl_id=624&url=https%3A%2F%2Ftravel.rakuten.co.jp%2F",
+    "rakuten_gora": "https://af.moshimo.com/af/c/click?a_id=5964210&p_id=57&pc_id=57&pl_id=646&url=https%3A%2F%2Fgora.golf.rakuten.co.jp%2F",
+    "rakuten_gora_prefix": "https://af.moshimo.com/af/c/click?a_id=5964210&p_id=57&pc_id=57&pl_id=646&url=",
+    "world_air_system": "https://af.moshimo.com/af/c/click?a_id=5964231&p_id=1373&pc_id=2333&pl_id=20590&url=https%3A%2F%2Fwww.was-jp.com%2F",
+    "world_air_system_prefix": "https://af.moshimo.com/af/c/click?a_id=5964231&p_id=1373&pc_id=2333&pl_id=20590&url=",
+    "ena": "https://af.moshimo.com/af/c/click?a_id=5964236&p_id=2318&pc_id=4982&pl_id=30548&url=https%3A%2F%2Fwww.ena.travel%2F%3Fmediacd%3Dmcd-moshimo",
+    "ena_prefix": "https://af.moshimo.com/af/c/click?a_id=5964236&p_id=2318&pc_id=4982&pl_id=30548&url=",
+    "moshimo_5964217": "https://af.moshimo.com/af/c/click?a_id=5964217&p_id=5701&pc_id=15749&pl_id=74036",
+    "moshimo_5964243": "https://af.moshimo.com/af/c/click?a_id=5964243&p_id=1847&pc_id=3583&pl_id=26133",
+    "moshimo_5964249": "https://af.moshimo.com/af/c/click?a_id=5964249&p_id=3201&pc_id=7496&pl_id=64681",
+    "yamauchi_sengyo": "https://af.moshimo.com/af/c/click?a_id=5964253&p_id=1397&pc_id=2398&pl_id=20852&url=https%3A%2F%2Fwww.yamauchi-f.com%2F",
+    "yamauchi_sengyo_prefix": "https://af.moshimo.com/af/c/click?a_id=5964253&p_id=1397&pc_id=2398&pl_id=20852&url=",
+    "gala_yuzawa": "",
+    "hakuba_happo": "",
+    "zao_onsen": "",
+    "niseko_hirafu": ""
+  }
+}

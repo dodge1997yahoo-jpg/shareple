@@ -1,0 +1,30 @@
+{
+  "mode": "gear",
+  "winner_slot": 0,
+  "slots": [
+    {
+      "name": "Candidate #1 Winter Gear A (Rakuten)",
+      "url": "",
+      "img_url": "",
+      "price_or_dist": "$85 (approx. ¥12,800 • 10x Points)",
+      "spec_or_meal": "Waterproof & Insulated • In Stock",
+      "note": "Best value • High point reward"
+    },
+    {
+      "name": "Candidate #2 Winter Gear B (Yahoo!)",
+      "url": "",
+      "img_url": "",
+      "price_or_dist": "$96 (approx. ¥14,500 • Coupon Eligible)",
+      "spec_or_meal": "Lightweight • Warm Lining",
+      "note": "Great design • Fast dispatch"
+    },
+    {
+      "name": "Candidate #3 Winter Gear C (Amazon)",
+      "url": "",
+      "img_url": "",
+      "price_or_dist": "$88 (approx. ¥13,200 • Next-Day Delivery)",
+      "spec_or_meal": "Wide Size Range • Quick Ship",
+      "note": "Ideal for urgent winter prep"
+    }
+  ]
+}
