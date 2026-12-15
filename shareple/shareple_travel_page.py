@@ -47,28 +47,60 @@ def save_user_settings(data: dict) -> None:
     temp_path.replace(SETTINGS_PATH)
 
 
+@st.cache_data(show_spinner=False)
+def _build_ojiringo_circle_uri(img_path_str: str) -> str:
+    import io
+    from PIL import Image, ImageDraw
+    with Image.open(img_path_str) as im:
+        im = im.convert("RGBA")
+        w, h = im.size
+        side = min(w, h)
+        left = (w - side) // 2
+        top = (h - side) // 2
+        im = im.crop((left, top, left + side, top + side))
+        scale = 4
+        mask_hi = Image.new("L", (side * scale, side * scale), 0)
+        draw = ImageDraw.Draw(mask_hi)
+        draw.ellipse((0, 0, side * scale - 1, side * scale - 1), fill=255)
+        mask = mask_hi.resize((side, side), Image.Resampling.LANCZOS)
+        out = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        out.paste(im, (0, 0), mask)
+        buf = io.BytesIO()
+        out.save(buf, format="PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        return f"data:image/png;base64,{b64}"
+
 def get_ojiringo_circle_data_uri() -> str:
     base_dir = Path(__file__).resolve().parent
-    candidates = [
-        base_dir / "uploads" / ".ojiringo_circle_cache.jpg",
+    cache_candidates = [
         base_dir / "uploads" / ".ojiringo_circle_cache.png",
-        base_dir / ".ojiringo_circle_cache.jpg",
+        base_dir / "uploads" / ".ojiringo_circle_cache.jpg",
         base_dir / ".ojiringo_circle_cache.png",
+        base_dir / ".ojiringo_circle_cache.jpg",
     ]
-    for path in candidates:
-        try:
-            if path.exists() and path.is_file():
-                mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-                b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+    for p in cache_candidates:
+        if p.is_file():
+            try:
+                mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+                b64 = base64.b64encode(p.read_bytes()).decode("ascii")
                 return f"data:{mime};base64,{b64}"
-        except OSError:
-            continue
+            except Exception:
+                pass
+    raw_candidates = [
+        base_dir / "ojiringo.jpg",
+        base_dir / "ojiringo.png",
+        base_dir / "requirements.jpg",
+        base_dir.parent / "ojiringo.jpg",
+        base_dir.parent / "requirements.jpg",
+    ]
+    for p in raw_candidates:
+        if p.is_file():
+            try:
+                return _build_ojiringo_circle_uri(str(p))
+            except Exception:
+                pass
     return ""
 
-
-# ------------------------------------------------------------------------------
-# 2. プリセット定義（手入力を徹底削減する初期値セット）
-# ------------------------------------------------------------------------------
 TRIP_THEME_PRESETS = {
     "🚗 日帰りドライブ・お出かけ": {
         "en_label": "🚗 Day Drive & Road Trip",

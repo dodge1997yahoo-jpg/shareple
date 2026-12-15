@@ -23,11 +23,17 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+@st.cache_resource(show_spinner=False)
+def _get_compiled_travel_code(script_path_str: str, mtime: float):
+    src_text = Path(script_path_str).read_text(encoding="utf-8")
+    return compile(src_text, script_path_str, "exec")
+
 if st.session_state.get("current_page") == "travel":
     _travel_script = Path(__file__).resolve().parent / "shareple_travel_page.py"
     if _travel_script.is_file():
+        _code_obj = _get_compiled_travel_code(str(_travel_script), _travel_script.stat().st_mtime)
         _travel_ns = {"__name__": "__main__", "__file__": str(_travel_script)}
-        exec(compile(_travel_script.read_text(encoding="utf-8"), str(_travel_script), "exec"), _travel_ns)
+        exec(_code_obj, _travel_ns)
         st.stop()
     else:
         st.session_state["current_page"] = "shop"
