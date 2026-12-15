@@ -23,6 +23,15 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+if st.session_state.get("current_page") == "travel":
+    _travel_script = Path(__file__).resolve().parent / "shareple_travel_page.py"
+    if _travel_script.is_file():
+        _travel_ns = {"__name__": "__main__", "__file__": str(_travel_script)}
+        exec(compile(_travel_script.read_text(encoding="utf-8"), str(_travel_script), "exec"), _travel_ns)
+        st.stop()
+    else:
+        st.session_state["current_page"] = "shop"
+
 _DEFAULT_AFFILIATE_CONFIG = {
     "AMAZON_TAG": "sharepile-22",
     "RAKUTEN_AFF_ID": "59ff96fb.5aa069e0.59ff96fc.6c8ae826",
@@ -1647,15 +1656,11 @@ if "battleground" not in st.session_state:
 
 def navigate_to_travel():
     st.session_state["current_page"] = "travel"
-    script_dir = Path(__file__).resolve().parent
-    for cand in [script_dir / "shareple_travel_page.py", script_dir / "pages" / "shareple_travel_page.py"]:
-        if cand.is_file():
-            try:
-                rel_p = cand.relative_to(script_dir).as_posix()
-                st.switch_page(rel_p)
-                return
-            except Exception:
-                pass
+    try:
+        st.query_params["page"] = "travel"
+    except Exception:
+        pass
+    st.rerun()
 
 
 for k, default_v in [
@@ -2808,7 +2813,7 @@ footer_line1 = (
     else "🍎 <strong><span translate='no'>しぇあぷる - Japan Spirit -</span></strong> ｜ 冬装備・年末初売り福袋・お宝ギア比較＆国内外ショップ導線"
 )
 footer_line2 = (
-    "?\"????? - Japan Spirit -\" participates in affiliate programs including Amazon Associates and shop search links (PR)."
+    "\"しぇあぷる - Japan Spirit -\" participates in affiliate programs including Amazon Associates and shop search links (PR)."
     if is_en_global
     else "※「しぇあぷる - Japan Spirit -」はAmazonアソシエイト・プログラムおよび各種アフィリエイト／ショップ検索導線を活用しています（PR）。"
 )
